@@ -69,6 +69,8 @@ async def predict(file: UploadFile = File(...)):
     preds = model_predict(image_path, model)
     pred_class = decode_predictions(preds, top=1) ## imagenet decode
     result = str(pred_class[0][0][1]) ## convert to string
+
+    print("result in predict : ",result)
     return {"prediction": result}
 
 if __name__ == '__main__':

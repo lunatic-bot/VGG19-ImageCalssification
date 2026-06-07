@@ -42,12 +42,17 @@ $(document).ready(function () {
             processData: false,
             async: true,
             success: function (data) {
-                // Get and display the result
+                console.log("FULL DATA:", data);
+                console.log("PREDICTION:", data.prediction);
+                console.log("TYPE:", typeof data.prediction);
+
                 $('.loader').hide();
                 $('#result').fadeIn(600);
-                $('#result span').text(data.prediction);
-                console.log('Success!');
+                $('#result').html('Result: ' + data.prediction);
             },
+            error: function (data) {
+                console.log("ERROR:", data);
+            }
         });
     });
 
