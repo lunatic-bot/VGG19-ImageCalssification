@@ -4,8 +4,12 @@ from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing import image
 
 from fastapi import FastAPI, File, UploadFile
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
 
 app = FastAPI()
+# Point FastAPI to your templates folder
+templates = Jinja2Templates(directory="templates")
 
 model_path = "vgg19.h5"
 

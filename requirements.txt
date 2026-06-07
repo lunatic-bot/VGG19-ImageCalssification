@@ -2,3 +2,4 @@ tensorflow
 numpy
 fastapi
 uvicorn
+jinja2
