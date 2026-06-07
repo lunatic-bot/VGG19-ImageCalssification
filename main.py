@@ -6,6 +6,7 @@ from tensorflow.keras.preprocessing import image
 from fastapi import FastAPI, File, UploadFile
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
+import uvicorn
 
 app = FastAPI()
 # Point FastAPI to your templates folder
@@ -31,7 +32,7 @@ def model_predict(image_path, model):
 
 @app.get("/")
 def index():
-    return render_template("index.html")
+    return templates.TemplateResponse("index.html", {"request": None})
 
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
